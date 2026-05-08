@@ -1,0 +1,126 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LINES 10
+#define MAX_WORDS 100
+#define MAX 200
+
+char lines[MAX_LINES][200] = {
+    "data structures are fun and data is powerful",
+    "algorithms and data structures are important",
+    "learning data structures takes time and practice",
+    "practice makes concepts in data structures strong",
+    "algorithms solve problems and data helps",
+    "understanding structures and algorithms is useful",
+    "data data data makes patterns visible",
+    "practice and patience improve problem solving",
+    "structures help organize data efficiently",
+    "algorithms and structures go hand in hand"
+};
+
+char words[MAX_WORDS][20];
+
+int matrix[MAX_LINES][MAX_WORDS];
+
+int row[MAX];
+int col[MAX];
+int value[MAX];
+
+int lineCount = 10;
+int wordCount = 0;
+int count = 0;
+
+int findWord(char *w)
+{
+    for(int i = 0; i < wordCount; i++)
+    {
+        if(strcmp(words[i], w) == 0)
+            return i;
+    }
+
+    return -1;
+}
+
+int addWord(char *w)
+{
+    int idx = findWord(w);
+
+    if(idx != -1)
+        return idx;
+
+    strcpy(words[wordCount], w);
+
+    wordCount++;
+
+    return wordCount - 1;
+}
+
+void buildMatrix()
+{
+    char temp[200];
+
+    char *token;
+
+    for(int i = 0; i < lineCount; i++)
+    {
+        strcpy(temp, lines[i]);
+
+        token = strtok(temp, " ");
+
+        while(token != NULL)
+        {
+            int c = addWord(token);
+
+            matrix[i][c]++;
+
+            token = strtok(NULL, " ");
+        }
+    }
+}
+
+void makeSparse()
+{
+    for(int i = 0; i < lineCount; i++)
+    {
+        for(int j = 0; j < wordCount; j++)
+        {
+            if(matrix[i][j] != 0)
+            {
+                row[count] = i;
+                col[count] = j;
+                value[count] = matrix[i][j];
+
+                count++;
+            }
+        }
+    }
+}
+
+void printAll()
+{
+    printf("Sparse Matrix\n\n");
+
+    printf("Row Col Value\n");
+
+    for(int i = 0; i < count; i++)
+    {
+        printf("%d   %d   %d\n", row[i], col[i], value[i]);
+    }
+
+    int size = count * 3 * 4;
+
+    printf("\nOriginal Matrix Size = 4000 Bytes\n");
+
+    printf("Sparse Matrix Size = %d Bytes\n", size);
+}
+
+int main()
+{
+    buildMatrix();
+
+    makeSparse();
+
+    printAll();
+
+    return 0;
+}
